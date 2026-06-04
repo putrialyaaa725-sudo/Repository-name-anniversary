@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+overflow-x:hidden;
+color:white;
+text-align:center;
+}
+
+.hero{
+padding:50px 20px;
+}
+
+.hero h1{
+font-size:3rem;
+margin-bottom:10px;
+}
+
+.hero p{
+font-size:1.2rem;
+}
+
+.counter{
+margin-top:20px;
+font-size:1.5rem;
+font-weight:bold;
+}
+
+.slider{
+width:90%;
+max-width:600px;
+margin:40px auto;
+overflow:hidden;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.slider img{
+width:100%;
+display:none;
+}
+
+.slider img.active{
+display:block;
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+.letter-section{
+padding:40px 20px;
+}
+
+.btn{
+padding:15px 30px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4d6d;
+font-size:18px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.letter{
+max-width:700px;
+margin:20px auto;
+background:white;
+color:#444;
+padding:30px;
+border-radius:20px;
+display:none;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+line-height:1.8;
+}
+
+.letter.show{
+display:block;
+animation:fade 1s;
+}
+
+footer{
+padding:30px;
+font-size:14px;
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+animation:float 6s linear forwards;
+color:white;
+}
+
+@keyframes float{
+to{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+
+.music-btn{
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+
+<h1>❤️ Happy Anniversary ❤️</h1>
+
+<p>Untuk orang yang paling spesial dalam hidupku</p>
+
+<div class="counter" id="daysTogether">
+Loading...
+</div>
+
+
+</section>
+
+<section class="slider">
+
+<img src="foto1.jpg" class="active">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+
+</section>
+
+<section class="letter-section">
+
+<button class="btn" onclick="openLetter()">
+💌 Buka Surat Cinta
+</button>
+
+<br><br>
+
+<button class="btn" onclick="playMusic()">
+🎹 Play Our Song ❤️
+</button>
+
+<div class="letter" id="letter">
+
+<h2>Untuk Kamu ❤️</h2>
+
+<br>
+
+<p>
+
+Happy Anniversary Sayang.
+
+Sudah sejauh ini hubungan yang kita jalani sejak 2023 aku dan kamu mengenal satu sama lain aku berterimakasih banyak sama abang karna udah jadi pasangan yang baik dan pengertian. 
+Hubungan 3 tahun itu tidaklah hubungan yang sebentar, aku sangat bersyukur sekali di pertemukan dengan lelaki yang tidak banyak menuntut pasangan nya dalam hal apapun itu, kamu bukan
+sekedar pasangan tapi menjadi tempat aku curhat,teman dan sekaligus abang buat aku.Kamu adalah tempat pulang ternyaman bagi aku selama ini selalu dengerin keluh kesah, dan kamu selalu
+mengingatkan aku dalam hal kebaikan apapun itu selalu mengingat tentang sholat dan berbuat baik dengan orang. Kamu juga seseorang yang paling sabar dengan keras kepala ny aku, susah di
+bilangin,suka ngeyel dan aku harap kamu selalu menjadi pasangan ya mensupport pasangan nya dalam melakukan hal apapun itu. Disini juga aku selalu support kamu dalam bentuk hal apapun itu
+aku terima kekurangan dan begitu sebaliknya ya sayang, jangan pernah kecewain aku lagi dalam bentuk apapun itu apalagi kalau sudah berurusan dengan masalalu karna aku disini setia nunggu 
+abang dan sayang sama abang untuk selamanya. Kalau ada apa2 tidak perlu ditutupin aku siap mendengar cerita kamu dan aku siap menjadi pendengar yang baik, aku harap kamu bisa belajar 
+dari kesalahan yang kemarin ya sayangg aku disini selalu memaafkan apapun itu kesalahan ayang. Jadikan aku tempat pulang ternyaman mu sayang, sekali lagi aku minta tolong ke kamu dirubah
+kesalahan kemarin disini aku cuman mencintai 1 orang lelaki kamu tidak bersaing dengan siapa2 sayangg, tolong tepatkan janji dan niat baik kamu terhadap aku tunjukan itu semua ke ayah bunda
+bukan hanya sekedar ucapan tapi aku,bunda,ayah butuh bukti kalau kamu bener2 serius.POKOKNYA AKU SAYANG ABANG TIDAK ADA YANG BISA MENGGANTIKAN POSISI ABANG I LOVE YOU MINE.......
+
+Aku sayang kamu hari ini, besok, dan seterusnya.
+
+❤️
+
+</p>
+
+<br>
+
+<b>From Your Favorite Person ❤️</b><br>
+Alya❤️
+
+</div>
+
+</section>
+
+<footer>
+Made with ❤️ for our special day
+</footer>
+
+<script>
+
+const startDate = new Date("2023-06-04");
+
+const today = new Date();
+
+const diffTime = today - startDate;
+
+const days = Math.floor(diffTime/(1000*60*60*24));
+
+document.getElementById("daysTogether").innerHTML =
+"Sudah bersama selama ❤️ " + days + " hari";
+
+let slides =
+document.querySelectorAll(".slider img");
+
+let index = 0;
+
+setInterval(()=>{
+
+slides[index].classList.remove("active");
+
+index++;
+
+if(index >= slides.length){
+index = 0;
+}
+
+slides[index].classList.add("active");
+
+},3000);
+
+function openLetter(){
+document.getElementById("letter")
+.classList.toggle("show");
+}
+
+function createHeart(){
+
+const heart =
+document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML = "❤";
+
+heart.style.left =
+Math.random()*100 + "vw";
+
+heart.style.fontSize =
+Math.random()*20+15+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+<audio id="musik" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function playMusic() {
+    document.getElementById("musik").play();
+}
+</script>
+
+</body>
+</html>
